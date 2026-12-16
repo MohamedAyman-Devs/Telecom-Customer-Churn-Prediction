@@ -70,7 +70,7 @@ CUSTOM_CSS = """
 
     .block-container {
         max-width: 1450px;
-        padding-top: 1.25rem;
+        padding-top: 5rem;
         padding-bottom: 3rem;
     }
 

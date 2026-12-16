@@ -4,6 +4,10 @@ Explore 7,043 telecom customer records in a Streamlit dashboard and estimate chu
 
 [Dashboard source](app/app.py) · [Benchmark](evaluate_baseline.py) · [Cleaned dataset](data/cleaned_dataset.csv)
 
+![ChurnIQ dashboard showing 1,869 churned customers out of 7,043 and breakdowns by payment, contract and internet service](dashboard.webp)
+
+Of the 7,043 customers, 1,869 left (26.5%). The contract chart shows more departures among monthly subscribers. Compare churn rates within each group before drawing conclusions from the counts.
+
 ## What does accuracy hide?
 
 Of 1,409 test customers, 374 left. Always predicting “stay” achieves **73.5% accuracy** while missing every customer who left. Logistic regression identifies **54.8%** of those customers. At the default threshold, it still misses nearly half.
