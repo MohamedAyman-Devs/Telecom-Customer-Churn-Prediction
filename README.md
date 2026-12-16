@@ -23,6 +23,7 @@ Use Python 3.12 in a virtual environment.
 git clone https://github.com/MohamedAyman-Devs/Telecom-Customer-Churn-Prediction.git
 cd Telecom-Customer-Churn-Prediction
 python -m pip install -r requirements.txt
+python -m unittest test_dashboard
 python evaluate_baseline.py
 python -m streamlit run app/app.py
 ```

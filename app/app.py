@@ -619,7 +619,7 @@ def analysis_page(df: pd.DataFrame) -> None:
         )
         payment_fig.update_layout(coloraxis_showscale=False)
         payment_fig.update_traces(marker_line_width=0, hovertemplate="%{y}<br>%{x:,} customers<extra></extra>")
-        st.plotly_chart(_style_figure(payment_fig, 405), use_container_width=True)
+        st.plotly_chart(_style_figure(payment_fig, 405), width="stretch")
 
     with chart2:
         churn_fig = go.Figure(
@@ -646,7 +646,7 @@ def analysis_page(df: pd.DataFrame) -> None:
                 )
             ],
         )
-        st.plotly_chart(_style_figure(churn_fig, 405), use_container_width=True)
+        st.plotly_chart(_style_figure(churn_fig, 405), width="stretch")
 
     chart3, chart4 = st.columns(2)
 
@@ -663,7 +663,7 @@ def analysis_page(df: pd.DataFrame) -> None:
             labels={"contract": "Contract", "count": "Customers", "churn": "Churn"},
         )
         contract_fig.update_traces(hovertemplate="%{x}<br>%{y:,} customers<extra></extra>")
-        st.plotly_chart(_style_figure(contract_fig), use_container_width=True)
+        st.plotly_chart(_style_figure(contract_fig), width="stretch")
 
     with chart4:
         internet_counts = (
@@ -679,7 +679,7 @@ def analysis_page(df: pd.DataFrame) -> None:
             title="Internet Service & Churn",
             labels={"internetservice": "Internet Service", "churn": "Churn"},
         )
-        st.plotly_chart(_style_figure(internet_fig), use_container_width=True)
+        st.plotly_chart(_style_figure(internet_fig), width="stretch")
 
     st.markdown("<div class='section-title'>Customer data</div>", unsafe_allow_html=True)
     st.markdown(
@@ -687,7 +687,7 @@ def analysis_page(df: pd.DataFrame) -> None:
         unsafe_allow_html=True,
     )
     with st.expander("🔎 Preview cleaned dataset", expanded=False):
-        st.dataframe(df.head(100), use_container_width=True, hide_index=True)
+        st.dataframe(df.head(100), width="stretch", hide_index=True)
 
 
 def _friendly_label(column: str) -> str:
@@ -789,7 +789,7 @@ def prediction_page(df: pd.DataFrame) -> None:
             with billing_cols[i % 3]:
                 _input_widget(col, df, encoders, values)
 
-        submitted = st.form_submit_button("✨ Analyze Churn Risk", use_container_width=True)
+        submitted = st.form_submit_button("✨ Analyze Churn Risk", width="stretch")
 
     if not submitted:
         info1, info2, info3 = st.columns(3)
@@ -879,7 +879,7 @@ def prediction_page(df: pd.DataFrame) -> None:
                 paper_bgcolor="rgba(0,0,0,0)",
                 font=dict(family="Inter"),
             )
-            st.plotly_chart(gauge, use_container_width=True)
+            st.plotly_chart(gauge, width="stretch")
 
 
 def sidebar() -> str:
@@ -948,3 +948,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
