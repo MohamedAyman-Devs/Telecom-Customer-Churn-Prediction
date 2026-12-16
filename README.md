@@ -1,138 +1,38 @@
-# 📊 Telecom Customer Churn Prediction
+# ChurnIQ · Telecom customer churn
 
-A Machine Learning project that predicts whether a telecom customer is likely to leave the company (Churn) based on customer demographics, account information, and subscribed services.
+Explore 7,043 telecom customer records in a Streamlit dashboard and estimate churn risk for an individual customer. A separate benchmark shows how much a logistic regression model improves on always predicting that customers stay.
 
----
+[Dashboard source](app/app.py) · [Benchmark](evaluate_baseline.py) · [Cleaned dataset](data/cleaned_dataset.csv)
 
-## 📖 Overview
+## What does accuracy hide?
 
-Customer churn prediction is one of the most common classification problems in the telecom industry. This project applies data preprocessing, exploratory data analysis (EDA), feature engineering, machine learning, and deployment to predict customer churn.
+Of 1,409 test customers, 374 left. Always predicting “stay” achieves **73.5% accuracy** while missing every customer who left. Logistic regression identifies **54.8%** of those customers. At the default threshold, it still misses nearly half.
 
----
+| Fresh benchmark | Accuracy | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Majority class | 73.5% | 0.0% | 0.0% | 0.000 |
+| Logistic regression | 79.6% | 63.5% | 54.8% | 0.588 |
 
-## 🎯 Objectives
+Churn is the positive class. Precision is reported as zero when there are no positive predictions. Results describe one stratified 80/20 split with seed 42. The benchmark drops customer IDs and fits one-hot encoding and numeric scaling on the 5,634 training rows only.
 
-- Clean and preprocess customer data.
-- Perform Exploratory Data Analysis (EDA).
-- Apply Feature Engineering.
-- Train and evaluate a Machine Learning model.
-- Deploy the model using Streamlit.
+## Run locally
 
----
+Use Python 3.12 in a virtual environment.
 
-## 📂 Project Structure
-
-```
-Telecom-Customer-Churn-Prediction
-│
-├── app/
-│   └── app.py
-│
-├── data/
-│   ├── TelecomCustomerChurn.csv
-│   └── cleaned_dataset.csv
-│
-├── images/
-│
-├── models/
-│   └── logistic_regression_model.pkl
-│
-├── notebooks/
-│   ├── EDA.ipynb
-│   ├── FeatureEng.ipynb
-│   └── Deployment.ipynb
-│
-├── src/
-│
-├── README.md
-├── requirements.txt
-├── LICENSE
-└── .gitignore
-```
-
----
-
-## 🛠 Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-Learn
-- Streamlit
-
----
-
-## 📊 Dataset
-
-The dataset contains customer information including:
-
-- Gender
-- Senior Citizen
-- Partner
-- Dependents
-- Tenure
-- Internet Service
-- Contract Type
-- Monthly Charges
-- Total Charges
-- Payment Method
-- Churn
-
----
-
-## 🤖 Machine Learning
-
-Current Model:
-
-- Logistic Regression
-
-Evaluation Metrics:
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- Confusion Matrix
-
----
-
-## 🚀 Running the Project
-
-Clone the repository
-
-```bash
+```sh
 git clone https://github.com/MohamedAyman-Devs/Telecom-Customer-Churn-Prediction.git
+cd Telecom-Customer-Churn-Prediction
+python -m pip install -r requirements.txt
+python evaluate_baseline.py
+python -m streamlit run app/app.py
 ```
 
-Install dependencies
+In **Analytics Dashboard**, explore the dataset and compare customer groups. In **Churn Prediction**, enter a customer profile and submit the form to see the estimated risk.
 
-```bash
-pip install -r requirements.txt
-```
+## How the dashboard differs
 
-Run Streamlit
+The app loads the saved [logistic regression model](models/logistic_regression_model.pkl) and rebuilds label encoders and a scaler from the original split. The benchmark trains a separate model in memory and leaves the saved model untouched. Its scores apply only to the benchmark.
 
-```bash
-streamlit run app/app.py
-```
+A useful next experiment is to select a decision threshold on a validation set using the cost of missed churn versus unnecessary outreach. A churn score alone cannot establish whether an offer would persuade a customer to stay.
 
----
-
-## 📌 Future Improvements
-
-- Add more Machine Learning models.
-- Hyperparameter Tuning.
-- Improve Streamlit UI.
-- Deploy online.
-- Add Model Explainability (SHAP).
-
----
-
-## 👨‍💻 Author
-
-**Mohamed Ayman**
-
-- LinkedIn: www.linkedin.com/in/mohamed-ayman-2036413a5
-- GitHub: https://github.com/MohamedAyman-Devs
+[Take a look at my other projects](https://github.com/MohamedAyman-Devs) · [LinkedIn](https://www.linkedin.com/in/mohamed-ayman-2036413a5)
